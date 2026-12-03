@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeNet — Keamanan Digital dan Dampak Sosial Informatika</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eefaf8;--sf:#fff;--tx:#0b2530;--mu:#456470;--bd:#cfe7e3;--p:#0369a1;--pk:#10b981;--or:#f59e0b;--ok:#15803d;--no:#be123c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07161f;--sf:#0e2733;--tx:#e6f6f4;--mu:#9bc0c8;--bd:#1d4352;--p:#38bdf8;--ok:#4ade80;--no:#fb7185}}
+:root[data-theme=dark]{--bg:#07161f;--sf:#0e2733;--tx:#e6f6f4;--mu:#9bc0c8;--bd:#1d4352;--p:#38bdf8;--ok:#4ade80;--no:#fb7185}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15.5px/1.65 'Sora',system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--sf);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--p),var(--pk),var(--or)) 1;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,36px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:31}
+.logo{font-weight:800;font-size:19px;text-decoration:none;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 13px;border-radius:99px;color:var(--mu);text-decoration:none;font-weight:600;font-size:13.5px;white-space:nowrap}nav a:hover{background:var(--bg)}nav a.on{background:var(--p);color:#fff}
+.pr{font-size:12px;color:var(--mu);white-space:nowrap;display:flex;align-items:center;gap:6px}.bar{width:70px;height:7px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--pk));transition:width .4s}
+button{font:inherit;cursor:pointer}#theme{background:var(--bg);border:1px solid var(--bd);border-radius:99px;width:36px;height:36px;color:var(--tx)}
+.btn{background:linear-gradient(90deg,var(--p),var(--pk));color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:600;text-decoration:none;display:inline-block}.btn.o{background:transparent;color:#fff;border:1.5px solid #fff9}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(14px,3vw,30px)}
+.hero{background:linear-gradient(120deg,#0c4a6e,#0e7490 40%,#059669 80%,#65a30d);color:#fff;padding:54px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:.2em 0 .4em;letter-spacing:-.025em}.hero p{max-width:46ch;opacity:.93}
+.chip{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-52px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px #0369a122}.st b{font-size:1.7rem;display:block;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}.st span{font-size:13px;color:var(--mu)}
+section{padding:44px 0 6px}h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin:0 0 .3em;letter-spacing:-.02em}.sub{color:var(--mu);max-width:62ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px}.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mu);font-size:14px}
+.tj{border-top:5px solid var(--c)}
+.pill{display:inline-block;background:var(--bg);border-radius:99px;padding:3px 12px;font-size:13px;margin:8px 6px 0 0}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.path button{text-align:left;background:var(--sf);border:1px solid var(--bd);border-left:6px solid var(--c);border-radius:14px;padding:14px;color:var(--tx);display:flex;gap:12px;align-items:center;font-weight:600;font-size:14px}.path button:hover{transform:translateY(-2px)}
+.n{background:var(--c);color:#fff;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-weight:800;flex:none}
+.mt{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.list{display:flex;flex-direction:column;gap:8px;position:sticky;top:84px}.list button{text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:11px 13px;color:var(--tx);font-size:13.5px;font-weight:600;display:flex;gap:10px;align-items:center}.list button.on{background:var(--c);border-color:var(--c);color:#fff}.list .n{width:26px;height:26px;font-size:13px;border-radius:8px}.list button.on .n{background:#fff3}
+.mat{background:var(--sf);border:1px solid var(--bd);border-top:6px solid var(--c,var(--p));border-radius:18px;padding:26px;min-height:240px}.mat h4{margin:1.2em 0 .3em;font-size:16px}.mat ul{padding-left:20px}.mat table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}.mat td,.mat th{border:1px solid var(--bd);padding:6px 10px;text-align:left}
+.note{border-left:5px solid var(--or);background:var(--bg);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.lab{background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;border-radius:22px;padding:28px}.lab p{opacity:.92}
+.msg{background:#ffffff1f;border-radius:14px;padding:16px;margin:12px 0;font-size:15px}.msg .ch{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.msg .ch button{background:#fff;color:#0c4a6e;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.fb{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:#0003}
+.q{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px;margin:12px 0}.q p{margin:0 0 10px;font-weight:600}.q small{color:var(--p);font-weight:800}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--bd);border-radius:12px;padding:10px 13px;margin:7px 0;color:var(--tx);font-size:14px}.opt:hover:not(:disabled){border-color:var(--p)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 16%,transparent)}
+.exp{font-size:14px;color:var(--mu);margin-top:6px}
+.score{font-size:3.2rem;font-weight:800;background:linear-gradient(90deg,var(--p),var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+input[type=text]{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;width:100%;max-width:340px;margin:4px 0}
+footer{margin-top:60px;background:var(--sf);border-top:1px solid var(--bd);padding:20px;text-align:center;color:var(--mu);font-size:13px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:820px){.hero .wrap,.mt{grid-template-columns:1fr}.list{position:static;flex-direction:row;overflow-x:auto}.list button{white-space:nowrap}.pr .bar{display:none}.hero svg{max-width:240px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tabs button{background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:8px 16px;color:var(--tx);font-weight:600;font-size:13.5px}.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.xp{font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.mtr{height:12px;background:#ffffff33;border-radius:9px;overflow:hidden;margin:10px 0}.mtr i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.cl{list-style:none;padding:0;margin:8px 0;font-size:14px}.cl li{padding:2px 0}
+.lab input[type=password],.lab input[type=text]{background:#fff;color:#0b2530;max-width:100%}
+.ck{display:flex;gap:10px;align-items:center;background:#ffffff1f;border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer}.ck input{width:20px;height:20px}
+.bt{background:#fff;color:#0c4a6e;border:0;border-radius:10px;padding:9px 16px;font-weight:700;margin:4px 6px 4px 0}.bt:disabled{opacity:.6}
+.clue{background:#0003;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+.toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(90deg,var(--p),var(--pk));color:#fff;font-weight:800;padding:10px 18px;border-radius:99px;z-index:50;animation:up 1.4s forwards}@keyframes up{0%{transform:translateY(20px);opacity:0}15%,80%{transform:none;opacity:1}100%{opacity:0}}
+.live{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:5;background:var(--sf);border:2px solid var(--p);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-weight:600;font-size:14px;box-shadow:0 6px 18px #0369a122}
+.eg{background:color-mix(in srgb,var(--pk) 12%,transparent);border:1px dashed var(--pk);border-radius:12px;padding:10px 14px;margin:12px 0}
+textarea{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 13px;width:100%;min-height:90px;margin:8px 0}
+.mat p,.mat li{line-height:1.7}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#beranda">⛨ SafeNet</a>
+<nav id="nav"><a href="#beranda">Beranda</a><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#simulasi">Simulasi</a><a href="#latihan">Latihan</a><a href="#evaluasi">Evaluasi</a><a href="#kesimpulan">Kesimpulan</a><a href="#profil">Profil</a></nav>
+<div class="pr"><span class="xp">⭐ <b id="xp">0</b> XP</span><div class="bar"><i id="pbar"></i></div><b id="pct">0%</b></div><button id="theme" aria-label="Ganti mode">☼</button></header>
+
+<div class="hero" id="beranda"><div class="wrap"><div>
+<span class="chip">Media pembelajaran interaktif</span>
+<h1>Keamanan Digital dan Dampak Sosial Informatika</h1>
+<p>Kenali jejak digital, ancaman di internet, cara melindungi akun, serta etika dan hukum di dunia digital. Lengkap dengan simulasi dan latihan berpikir kritis.</p>
+<a class="btn" href="#materi">Mulai belajar</a> <a class="btn o" href="#tujuan">Lihat tujuan</a></div>
+<svg viewBox="0 0 240 260" role="img" aria-label="Ilustrasi perisai dengan gembok"><path d="M120 12 214 48v70c0 62-40 105-94 130C66 223 26 180 26 118V48z" fill="#fff" opacity=".95"/><path d="M120 34 194 62v56c0 49-30 84-74 105-44-21-74-56-74-105V62z" fill="#0e7490"/><rect x="82" y="110" width="76" height="64" rx="12" fill="#fff"/><path d="M96 110v-18a24 24 0 0 1 48 0v18" fill="none" stroke="#fff" stroke-width="12"/><circle cx="120" cy="140" r="9" fill="#10b981"/><rect x="116" y="144" width="8" height="18" rx="4" fill="#10b981"/></svg>
+</div></div>
+<div class="wrap">
+<div class="stats"><div class="st"><b>6</b><span>Bab materi</span></div><div class="st"><b>4</b><span>Simulasi interaktif</span></div><div class="st"><b>5</b><span>Latihan C1–C5</span></div><div class="st"><b>10</b><span>Soal evaluasi</span></div></div>
+<div class="card" style="margin-top:20px;border-left:6px solid var(--or)"><h3>Di mana materi ini dipelajari?</h3><p>Dampak Sosial Informatika, termasuk keamanan digital, dipelajari di <b>SMA kelas X (Fase E)</b> pada <b>Kurikulum Merdeka</b>, sebagai salah satu elemen mata pelajaran Informatika.</p><span class="pill">Jenjang: SMA</span><span class="pill">Kelas X</span><span class="pill">Fase E</span><span class="pill">Kurikulum Merdeka</span></div>
+
+<section><h2>Jalur pembelajaran</h2><p class="sub">Ikuti enam bab secara berurutan. Bab yang sudah selesai ditandai ✓.</p><div class="path" id="path"></div></section>
+
+<section id="tujuan"><h2>Tujuan pembelajaran</h2>
+<p class="sub">Setelah belajar, siswa mampu memahami dampak teknologi informasi dan menilai tindakan di dunia digital secara kritis dan bertanggung jawab.</p>
+<div class="card" style="margin-bottom:14px"><h3>Capaian pembelajaran</h3><p>Peserta didik memahami dampak sosial informatika, mengenali ancaman dan cara melindungi data, serta menerapkan etika dan aturan hukum saat memakai teknologi digital.</p><span class="pill">Literasi digital</span><span class="pill">Privasi</span><span class="pill">Etika dan hukum</span></div>
+<div class="grid">
+<div class="card tj" style="--c:#0369a1"><h3>Memahami dampak</h3><p>Menjelaskan dampak positif dan negatif teknologi informasi bagi masyarakat.</p></div>
+<div class="card tj" style="--c:#10b981"><h3>Mengenali ancaman</h3><p>Membedakan phishing, malware, dan penipuan online.</p></div>
+<div class="card tj" style="--c:#f59e0b"><h3>Melindungi diri</h3><p>Menerapkan sandi kuat, autentikasi dua langkah, dan menjaga data pribadi.</p></div>
+<div class="card tj" style="--c:#e11d48"><h3>Mengevaluasi (C5)</h3><p>Menilai tindakan digital berdasarkan etika, hukum, dan keamanan.</p></div></div>
+<div class="note"><b>Catatan kurikulum</b><br>Materi ini adalah pengantar. Guru perlu mencocokkan urutan dan kedalamannya dengan dokumen kurikulum dan ATP yang dipakai sekolah.</div></section>
+
+<section id="materi"><h2>Materi pembelajaran</h2><p class="sub">Pilih bab di samping untuk mulai belajar.</p>
+<div class="mt"><div class="list" id="mtabs"></div><div class="mat" id="mat"><h4>Pilih materi terlebih dahulu</h4><p>Konten pembelajaran akan tampil di area ini.</p></div></div></section>
+
+<section id="simulasi"><h2>Laboratorium keamanan</h2><p class="sub">Pilih simulasi, lalu praktikkan langsung. Setiap aksi yang tepat memberi poin XP.</p>
+<div class="tabs" id="stabs"><button class="on" data-p="p1">1 · Phishing atau aman?</button><button data-p="p2">2 · Uji sandi</button><button data-p="p3">3 · Detektif hoaks</button><button data-p="p4">4 · Cek kebiasaanku</button></div>
+<div class="lab sp" id="p1"><h3 style="margin-top:0">Simulasi 1 · Phishing atau aman?</h3><p>Baca setiap pesan, lalu tentukan apakah pesan itu penipuan atau aman. Benar = +5 XP.</p><div id="sg"></div></div>
+<div class="lab sp" id="p2" hidden><h3 style="margin-top:0">Simulasi 2 · Uji kekuatan sandi</h3><p>Ketik sandi contoh (jangan sandi aslimu!). Penilaian berjalan di perangkatmu dan tidak dikirim ke mana pun. Capai 6 centang untuk +15 XP.</p><input id="pwi" type="password" placeholder="Ketik sandi contoh" autocomplete="off" aria-label="Sandi contoh"> <label><input type="checkbox" id="pws"> tampilkan</label><div class="mtr"><i id="pwb"></i></div><p id="pwt" role="status"></p><ul class="cl" id="pwc"></ul></div>
+<div class="lab sp" id="p3" hidden><h3 style="margin-top:0">Simulasi 3 · Detektif hoaks</h3><p>Selidiki pesan berantai ini. Buka minimal 2 petunjuk, lalu putuskan. Keputusan tepat = +15 XP.</p><div class="msg">“BREAKING!!! Mulai besok WiFi sekolah DIMATIKAN PERMANEN karena virus berbahaya! SEBARKAN SEKARANG ke semua grup sebelum terlambat! (kata teman saya)”</div><div id="hc"><button class="bt" data-k="s">🔎 Periksa sumber</button><button class="bt" data-k="t">📅 Cek tanggal &amp; konteks</button><button class="bt" data-k="b">📰 Bandingkan sumber lain</button><button class="bt" data-k="l">✍ Lihat gaya bahasa</button></div><div id="hcl"></div><div id="hd" hidden><b>Keputusanmu?</b><br><button class="bt" data-d="1">Bagikan ke grup</button><button class="bt" data-d="0">Jangan bagikan, cek dulu</button></div><p id="hr" role="status"></p></div>
+<div class="lab sp" id="p4" hidden><h3 style="margin-top:0">Simulasi 4 · Cek kebiasaan digitalku</h3><p>Centang kebiasaan yang sudah kamu lakukan. Semua 6 centang = +10 XP.</p><div id="hb"></div><div class="mtr"><i id="hbb"></i></div><p id="hbt" role="status"></p></div></section>
+
+<section id="latihan"><h2>Latihan soal</h2><p class="sub">5 soal bertingkat dari C1 (mengingat) sampai C5 (mengevaluasi). Nilaimu muncul otomatis setiap kali menjawab, lengkap dengan pembahasan.</p><div id="lq"></div></section>
+
+<section id="evaluasi"><h2>Evaluasi pembelajaran</h2><p class="sub">10 soal pilihan ganda dari seluruh materi. Nilaimu muncul otomatis setiap kali menjawab.</p>
+<div class="card" id="ev"><h3>Siap menguji pemahamanmu?</h3><p>Pastikan kamu sudah mempelajari keenam bab.</p><ul><li>10 soal pilihan ganda</li><li>Nilai tampil otomatis setiap kali menjawab</li><li>Hasil tampil setelah selesai</li></ul><button class="btn" id="evs">Mulai evaluasi</button></div></section>
+
+<section id="kesimpulan"><h2>Kesimpulan pembelajaran</h2>
+<p class="sub">Selamat, kamu sudah menyelesaikan seluruh pembelajaran. Ini ringkasan inti dari keenam bab.</p>
+<div class="grid">
+<div class="card tj" style="--c:#0369a1"><h3>1 · Dampak Sosial</h3><p>Teknologi punya dampak positif dan negatif. Kesenjangan digital terjadi saat akses dan kemampuan tidak merata.</p></div>
+<div class="card tj" style="--c:#10b981"><h3>2 · Jejak Digital</h3><p>Setiap aktivitas daring meninggalkan jejak. Jaga data pribadi dan pikir sebelum mengunggah.</p></div>
+<div class="card tj" style="--c:#f59e0b"><h3>3 · Ancaman</h3><p>Phishing, malware, ransomware, dan social engineering bisa dikenali lewat cirinya.</p></div>
+<div class="card tj" style="--c:#e11d48"><h3>4 · Perlindungan</h3><p>Pakai sandi unik, 2FA, pembaruan, aplikasi resmi, HTTPS, dan cadangan data.</p></div>
+<div class="card tj" style="--c:#7c3aed"><h3>5 · Etika &amp; Hoaks</h3><p>Bersikap sopan, hindari cyberbullying, dan cek fakta sebelum membagikan.</p></div>
+<div class="card tj" style="--c:#0891b2"><h3>6 · Hukum &amp; Hak Cipta</h3><p>Hormati aturan dan karya orang lain. Parafrase dan cantumkan sumber.</p></div></div>
+<div class="card" style="margin-top:16px;border-left:6px solid var(--or)"><h3>Pesan kunci</h3><p><b>Pikir dulu sebelum klik, sebelum unggah, dan sebelum bagikan.</b> Dunia digital menyenangkan dan bermanfaat bila dipakai dengan aman, sopan, dan bertanggung jawab.</p></div>
+<div class="card" style="margin-top:16px"><h3>Refleksiku</h3><p>Kebiasaan digital apa yang akan kamu ubah mulai hari ini, dan mengapa?</p><input type="text" id="pn" placeholder="Nama kamu" aria-label="Nama siswa"><br><textarea id="rf" placeholder="Tulis refleksimu di sini..." aria-label="Refleksi"></textarea><br><button class="btn" id="rfs">Simpan &amp; salin</button> <a class="btn" href="#beranda" style="background:var(--bd);color:var(--tx)">↑ Kembali ke awal</a> <span id="rfm" role="status"></span></div></section>
+<section id="profil"><h2>Profil media</h2><p class="sub">SafeNet membantu siswa memahami keamanan digital dan dampak sosial informatika melalui materi, simulasi, dan evaluasi.</p>
+<div class="card" style="margin-bottom:14px"><h3>Pencapaianmu</h3><p id="lv"></p><div id="bd"></div></div>
+<div class="card" style="border-top:5px solid var(--p)"><h3>Identitas pengembang</h3>
+<table style="border-collapse:collapse;font-size:15px;width:100%"><tr><td style="padding:6px 12px 6px 0;color:var(--mu);width:40%">Nama</td><td><b>Rehan Musfirah</b></td></tr><tr><td style="padding:6px 12px 6px 0;color:var(--mu)">Sekolah</td><td><b>SMAN 1 Labuhan Haji Barat</b></td></tr><tr><td style="padding:6px 12px 6px 0;color:var(--mu)">Kelas</td><td><b>X (Fase E)</b></td></tr><tr><td style="padding:6px 12px 6px 0;color:var(--mu)">Guru pengampu</td><td><b>Cut Lindawati, S.Pd.</b></td></tr><tr><td style="padding:6px 12px 6px 0;color:var(--mu)">Mata pelajaran</td><td><b>Informatika</b> · Dampak Sosial Informatika</td></tr><tr><td style="padding:6px 12px 6px 0;color:var(--mu)">Kurikulum</td><td><b>Kurikulum Merdeka</b></td></tr></table></div>
+<div class="note"><b>Pengembangan memakai model ADDIE</b><br><b>Analysis:</b> menganalisis kebutuhan belajar. <b>Design:</b> merancang tujuan, materi, dan tampilan. <b>Development:</b> membuat website. <b>Implementation:</b> mengujicobakan media. <b>Evaluation:</b> menilai dan memperbaiki media dari hasil uji coba.</div></section>
+</div>
+<footer>© 2026 SafeNet · Media Pembelajaran Keamanan Digital dan Dampak Sosial Informatika<br>Dikembangkan oleh Rehan Musfirah · SMAN 1 Labuhan Haji Barat · Kelas X Fase E · Guru: Cut Lindawati, S.Pd.</footer>
+
+<script>
+const $=s=>document.querySelector(s),COL=["#0369a1","#10b981","#f59e0b","#e11d48","#7c3aed","#0891b2"];
+const M=[
+["Dampak Sosial Informatika",`<div class="note"><b>Tujuan bab:</b> kamu bisa menjelaskan dampak positif dan negatif teknologi informasi serta apa itu kesenjangan digital.</div>
+<h4>Apa itu dampak sosial informatika?</h4>
+<p>Dampak sosial informatika adalah <b>pengaruh teknologi informasi terhadap kehidupan masyarakat</b>: cara kita belajar, bekerja, berteman, dan berbelanja. Teknologi itu seperti pisau. Berguna saat dipakai untuk memasak, berbahaya saat disalahgunakan. Jadi yang menentukan adalah <b>cara kita memakainya</b>.</p>
+<table><tr><th>Dampak positif</th><th>Contoh nyata</th></tr><tr><td>Akses belajar lebih luas</td><td>Belajar rumus lewat video dan kelas daring</td></tr><tr><td>Komunikasi cepat dan murah</td><td>Video call dengan keluarga di luar kota</td></tr><tr><td>Peluang usaha digital</td><td>Menjual produk lewat marketplace</td></tr></table>
+<table><tr><th>Dampak negatif</th><th>Contoh nyata</th></tr><tr><td>Kecanduan gawai</td><td>Bermain HP sampai jam 2 pagi, lalu mengantuk di kelas</td></tr><tr><td>Penyebaran hoaks</td><td>Kabar palsu tersebar di grup kelas</td></tr><tr><td>Kejahatan siber</td><td>Akun dibobol lalu dipakai menipu teman</td></tr></table>
+<div class="eg"><b>Contoh kasus:</b> Dina belajar matematika lewat video dan nilainya naik (positif). Tetapi karena terlalu sering menonton hiburan, tugasnya terlambat (negatif). Teknologinya sama, hasilnya beda karena cara memakainya.</div>
+<h4>Kesenjangan digital</h4>
+<p>Perbedaan akses dan kemampuan memakai teknologi antarkelompok. <b>Contoh:</b> siswa di kota punya internet cepat, sedangkan siswa di daerah terpencil sulit mendapat sinyal sehingga tertinggal materi daring.</p>
+<div class="note"><b>Ingat!</b> Teknologi itu netral. Kitalah yang menentukan dampaknya baik atau buruk.</div>`],
+["Jejak Digital & Data Pribadi",`<div class="note"><b>Tujuan bab:</b> kamu bisa membedakan jejak digital aktif dan pasif, serta menjaga data pribadi.</div>
+<h4>Apa itu jejak digital?</h4>
+<p>Seperti telapak kaki di pasir basah, setiap aktivitasmu di internet meninggalkan bekas. Bedanya, bekas digital <b>sulit dihapus</b> dan bisa dilihat orang lain, bahkan bertahun-tahun kemudian.</p>
+<table><tr><th>Jenis</th><th>Artinya</th><th>Contoh</th></tr><tr><td>Jejak aktif</td><td>Sengaja kita bagikan</td><td>Unggahan foto, komentar, status</td></tr><tr><td>Jejak pasif</td><td>Terekam tanpa kita sadari</td><td>Riwayat pencarian, lokasi, cookies</td></tr></table>
+<h4>Data pribadi yang harus dijaga</h4>
+<ul><li><b>Data umum:</b> nama, tanggal lahir, alamat, nomor HP</li><li><b>Data sensitif:</b> NIK, foto KTP, nomor rekening, kode OTP, sandi</li></ul>
+<div class="eg"><b>Contoh kasus:</b> Budi mengunggah foto tiket konser lengkap dengan barcode-nya. Orang lain bisa menyalin barcode itu dan memakai tiketnya. Contoh lain: foto berseragam lengkap dengan nama sekolah dan lokasi bisa membuat orang asing tahu di mana kamu berada.</div>
+<h4>Aturan 3 cek sebelum mengunggah</h4>
+<ul><li><b>Perlukah?</b> Apakah unggahan ini penting dibagikan?</li><li><b>Amankah?</b> Adakah data pribadi di dalamnya?</li><li><b>Bolehkah?</b> Apakah orang di foto sudah mengizinkan?</li></ul>
+<div class="note"><b>Ingat!</b> Apa yang sudah di internet sulit ditarik kembali. Lebih baik berpikir sebelum mengunggah.</div>`],
+["Ancaman Keamanan Digital",`<div class="note"><b>Tujuan bab:</b> kamu bisa mengenali jenis ancaman digital dan ciri-ciri pesan phishing.</div>
+<h4>Jenis ancaman</h4>
+<table><tr><th>Ancaman</th><th>Artinya</th><th>Contoh</th></tr><tr><td>Phishing</td><td>Pesan/situs palsu untuk mencuri data</td><td>SMS "akun diblokir, klik tautan"</td></tr><tr><td>Malware</td><td>Perangkat lunak berbahaya (virus, trojan, spyware)</td><td>Aplikasi bajakan yang menyedot data</td></tr><tr><td>Ransomware</td><td>Mengunci file lalu minta tebusan</td><td>Semua dokumen tidak bisa dibuka</td></tr><tr><td>Social engineering</td><td>Menipu orangnya, bukan sistemnya</td><td>Telepon mengaku petugas bank minta OTP</td></tr></table>
+<h4>Contoh pesan phishing dan cara membacanya</h4>
+<div class="eg">"[BANK] Akun Anda DIBLOKIR! Klik bit.ly/xxxx dan masukkan PIN dalam 1 jam."<br>• <b>Mendesak</b> (1 jam) agar kamu panik<br>• <b>Tautan dipendekkan</b> sehingga tujuannya tersembunyi<br>• <b>Meminta PIN</b>, padahal bank sungguhan tidak pernah memintanya</div>
+<h4>Ciri umum phishing</h4>
+<ul><li>Mendesak dan menakut-nakuti</li><li>Tautan aneh atau dipendekkan</li><li>Meminta sandi, PIN, atau OTP</li><li>Hadiah yang tidak masuk akal</li></ul>
+<h4>Kalau terlanjur terkena</h4>
+<ul><li>Segera ganti sandi akun yang terdampak</li><li>Hubungi bank atau penyedia layanan resmi</li><li>Ceritakan ke guru atau orang tua, lalu laporkan</li></ul>
+<div class="note"><b>Ingat!</b> Pesan resmi tidak pernah meminta sandi, PIN, atau OTP.</div>`],
+["Melindungi Akun & Perangkat",`<div class="note"><b>Tujuan bab:</b> kamu bisa menerapkan kebiasaan yang membuat akun dan perangkat lebih aman.</div>
+<h4>1. Sandi kuat dan unik</h4>
+<p>Sandi kuat itu panjang dan sulit ditebak, dan <b>berbeda untuk tiap akun</b>.</p>
+<div class="eg"><b>Lemah:</b> budi2008, 12345678, sandi123<br><b>Lebih kuat:</b> kalimat sandi seperti Saya-Suka-Mie-Ayam-3x!<br>(panjang, ada huruf besar, angka, dan simbol, tetapi mudah diingat)</div>
+<h4>2. Autentikasi dua langkah (2FA)</h4>
+<p>Bayangkan pintu dengan <b>dua kunci</b>. Meski sandimu bocor, penyerang masih butuh kunci kedua, yaitu kode OTP di HP-mu.</p>
+<h4>3. Kebiasaan aman lainnya</h4>
+<table><tr><th>Kebiasaan</th><th>Alasan</th><th>Contoh</th></tr><tr><td>Perbarui aplikasi</td><td>Menutup celah keamanan</td><td>Aktifkan pembaruan otomatis</td></tr><tr><td>Aplikasi dari toko resmi</td><td>Mengurangi risiko malware</td><td>Jangan pasang APK dari link acak</td></tr><tr><td>Cek HTTPS (gembok)</td><td>Data dienkripsi</td><td>Periksa sebelum mengisi data kartu</td></tr><tr><td>Waspada Wi-Fi publik</td><td>Mudah disadap</td><td>Tunda transaksi bank di kafe</td></tr><tr><td>Buat cadangan</td><td>Data aman saat perangkat rusak</td><td>Simpan salinan tugas di cloud</td></tr></table>
+<div class="note"><b>Ingat!</b> Jangan pernah membagikan OTP atau sandi kepada siapa pun, termasuk yang mengaku petugas.</div>`],
+["Etika Digital & Hoaks",`<div class="note"><b>Tujuan bab:</b> kamu bisa bersikap sopan di dunia maya dan memeriksa kebenaran informasi sebelum membagikannya.</div>
+<h4>Netiket (etika berinternet)</h4>
+<p>Aturan dasarnya: perlakukan orang di dunia maya seperti kamu memperlakukan orang di depanmu.</p>
+<div class="eg"><b>Kurang baik:</b> "Fotomu jelek banget, malu-maluin!"<br><b>Baik:</b> "Aku kurang setuju dengan pendapatmu, boleh jelaskan alasannya?"</div>
+<h4>Cyberbullying</h4>
+<p>Mengejek, mengancam, atau mempermalukan orang di dunia maya. Dampaknya nyata: korban bisa takut, sedih, dan malu ke sekolah, walau pelaku menyebutnya "bercanda".</p>
+<ul><li>Jika kamu korban: <b>jangan membalas</b>, simpan bukti (tangkapan layar), lalu ceritakan ke guru atau orang tua dan laporkan ke platform.</li><li>Jika kamu melihatnya: jangan ikut menyebarkan, dukung korban, dan laporkan.</li></ul>
+<h4>Cara memeriksa hoaks (4 langkah)</h4>
+<table><tr><th>Langkah</th><th>Pertanyaannya</th></tr><tr><td>Periksa sumber</td><td>Siapa penulisnya? Apakah tepercaya?</td></tr><tr><td>Cek tanggal dan konteks</td><td>Kapan terjadi? Apakah masih berlaku?</td></tr><tr><td>Bandingkan</td><td>Apakah media lain memberitakan hal yang sama?</td></tr><tr><td>Lihat gaya bahasa</td><td>Apakah penuh huruf kapital dan memaksa "SEBARKAN!"?</td></tr></table>
+<div class="eg"><b>Contoh kasus:</b> Pesan berantai "Minum air rebusan ini menyembuhkan semua penyakit, sebarkan!" Tidak ada sumber, memaksa menyebar, dan klaimnya berlebihan, jadi kemungkinan besar hoaks. Jangan dibagikan sebelum dicek.</div>
+<div class="note"><b>Ingat!</b> Saat ragu, jangan bagikan. Cek dulu, baru putuskan.</div>`],
+["Hukum & Hak Cipta",`<div class="note"><b>Tujuan bab:</b> kamu mengenal aturan dasar di dunia digital dan cara menghormati karya orang lain.</div>
+<h4>Aturan yang perlu dikenal</h4>
+<table><tr><th>Aturan</th><th>Intinya</th><th>Contoh</th></tr><tr><td>UU ITE</td><td>Mengatur transaksi dan perilaku di dunia elektronik, termasuk akses ilegal dan penyebaran informasi menyesatkan</td><td>Menyebar kabar bohong yang merugikan orang</td></tr><tr><td>UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022)</td><td>Melindungi data pribadi warga</td><td>Menyebarkan data atau foto KTP orang lain tanpa izin</td></tr><tr><td>Hak cipta</td><td>Pencipta berhak atas karyanya</td><td>Memakai lagu atau foto orang lain tanpa izin</td></tr></table>
+<h4>Plagiarisme dan cara menghindarinya</h4>
+<div class="eg"><b>Salah:</b> menyalin artikel dari internet utuh untuk tugas lalu menulis nama sendiri.<br><b>Benar:</b> membaca, menulis ulang dengan kata-katamu sendiri (parafrase), dan <b>mencantumkan sumbernya</b>.</div>
+<h4>Lisensi Creative Commons</h4>
+<p>Beberapa karya boleh dipakai gratis asalkan memenuhi syarat. Contoh: foto berlisensi <b>CC BY</b> boleh dipakai di poster sekolah, tetapi kamu wajib <b>mencantumkan nama pembuatnya</b>.</p>
+<div class="note"><b>Ingat!</b> Aturan hukum dapat diperbarui. Untuk ketentuan terbaru, rujuk sumber resmi atau tanyakan kepada guru.</div>`]];
+// [pertanyaan, benar, salah1, salah2, salah3, pembahasan, level]
+const L=[
+["Jejak digital adalah...","Rekam aktivitas yang tertinggal saat memakai internet","Alamat IP komputer","Kecepatan internet","Jenis virus komputer","Jejak digital mencakup unggahan, riwayat pencarian, dan data lain yang terekam saat daring.","C1 · Mengingat"],
+["Mengapa autentikasi dua langkah (2FA) membuat akun lebih aman?","Karena butuh bukti identitas kedua selain sandi","Karena sandinya otomatis menjadi panjang","Karena akun tidak bisa dibuka lagi","Karena menghapus semua virus","Dengan 2FA, penyerang yang mengetahui sandi tetap membutuhkan kode kedua.","C2 · Memahami"],
+["Kamu menerima SMS 'Selamat, Anda menang hadiah! Klik bit.ly/hadiah dan isi data'. Tindakan yang tepat adalah...","Abaikan, jangan klik, lalu laporkan atau hapus pesan","Klik agar tahu hadiahnya","Isi data lalu teruskan ke teman","Balas dengan nomor rekening","Hadiah mendadak dengan tautan dipendekkan adalah ciri penipuan. Jangan klik dan jangan beri data.","C3 · Menerapkan"],
+["Akun media sosial Rani diretas. Ia memakai sandi yang sama di semua akun, dan sebelumnya masuk lewat Wi-Fi umum. Penyebab paling mungkin adalah...","Sandi yang sama di banyak akun, sehingga satu kebocoran membuka akun lain","Ukuran layar ponsel yang kecil","Terlalu banyak teman di media sosial","Baterai ponsel lemah","Sandi yang dipakai berulang membuat dampak kebocoran menyebar ke semua akun.","C4 · Menganalisis"],
+["Temanmu membagikan berita heboh dari sumber tidak jelas 'supaya semua orang waspada'. Penilaian paling tepat?","Kurang tepat; sebaiknya dicek kebenarannya dulu sebelum dibagikan","Tepat, kewaspadaan lebih penting dari kebenaran","Tepat, jika yang membagikan banyak orang","Tidak masalah, karena tidak ada hukumnya","Menyebarkan informasi tanpa verifikasi bisa memperluas hoaks, walau niatnya baik.","C5 · Mengevaluasi"]];
+const X=[
+["Siswa menyalin artikel dari internet secara utuh untuk tugas tanpa mencantumkan sumber. Penilaian yang tepat?","Plagiarisme; seharusnya diparafrase dan mencantumkan sumber","Boleh, karena artikelnya gratis","Boleh, jika ditulis ulang di jam pelajaran","Boleh, jika hanya satu artikel","Menyalin tanpa sumber melanggar etika dan hak cipta."],
+["Seseorang memasang aplikasi dari situs tidak resmi karena gratis versi premium. Penilaianmu?","Berisiko malware; sebaiknya pakai toko aplikasi resmi","Aman, karena gratis","Aman jika ukurannya kecil","Aman jika temannya juga memakai","Aplikasi bajakan sering disisipi malware untuk mencuri data."],
+["Manakah contoh dampak positif teknologi informasi di bidang pendidikan?","Belajar lewat video dan kelas daring dari mana saja","Tersebarnya hoaks tugas","Berkurangnya interaksi langsung","Munculnya kecanduan gim","Akses belajar yang lebih luas adalah dampak positif."],
+["Seorang siswa mengomentari foto temannya dengan ejekan dan menyebutnya 'bercanda'. Penilaian yang tepat?","Tidak tepat; itu bisa menjadi cyberbullying dan melukai korban","Tepat, asal bercanda","Tepat, jika yang melihat sedikit","Tidak masalah, karena di internet","Ejekan di dunia maya dapat berdampak psikologis serius walau disebut bercanda."],
+["Sebuah situs belanja meminta data kartu tetapi tidak memakai HTTPS (tanpa gembok). Keputusan terbaik?","Jangan memasukkan data; pilih situs yang memakai HTTPS","Tetap isi, karena tokonya ramai","Isi, tetapi pakai nama samaran","Isi, jika harganya murah","HTTPS mengenkripsi data. Tanpa itu, data mudah disadap."],
+["Kamu ingin transaksi mobile banking saat berada di kafe dengan Wi-Fi gratis. Pertimbangan terbaik?","Gunakan data seluler yang lebih aman, atau tunda transaksi","Tetap pakai Wi-Fi gratis","Bagikan sandi ke teman agar dibantu","Matikan layar saja","Wi-Fi publik rawan penyadapan, jadi hindari transaksi penting."],
+["File di laptop tiba-tiba terkunci dan muncul permintaan tebusan. Langkah yang paling tepat?","Jangan bayar, putuskan jaringan, lalu pulihkan dari cadangan","Bayar segera","Kirim sandi ke pelaku","Sebarkan file ke teman","Ini ransomware. Membayar tidak menjamin file kembali, dan backup adalah penyelamat."],
+["Kesenjangan digital adalah...","Perbedaan akses dan kemampuan memakai teknologi antarkelompok","Perbedaan harga laptop","Kerusakan jaringan di kota","Perbedaan versi sistem operasi","Kesenjangan digital menyangkut akses dan literasi teknologi."],
+["Seseorang mengunggah foto KTP dan tiket pesawatnya yang memuat kode pemesanan ke media sosial. Penilaianmu?","Berisiko; data pribadi bisa disalahgunakan","Aman, asal bagus","Aman, jika jumlah pengikutnya sedikit","Aman, karena foto bisa dihapus","Data identitas yang tersebar rawan dipakai untuk penipuan."],
+["Kamu memakai foto berlisensi Creative Commons (CC BY) untuk poster sekolah. Tindakan yang benar?","Cantumkan kreditnya sesuai syarat lisensi","Hapus nama pembuatnya","Klaim sebagai karyamu","Jual poster tanpa kredit","Lisensi CC BY mengizinkan pemakaian asal pembuatnya dikreditkan."]];
+// bentuk soal: acak posisi jawaban benar dengan pola tetap
+const mk=(a,i)=>{const o=a.slice(1,5),t=(i*3+1)%4;o.splice(t,0,a[1]);o.splice(t+1,1);const f=a.slice(1,5);const c=f.shift();f.splice(t,0,c);return[a[0],f,t,a[5],a[6]]};
+const Q=L.map(mk),EV=X.map(x=>[...x,"C5 · Mengevaluasi"]).map(mk);
+let S={done:[],best:null,name:"",inst:"",xp:0,keys:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("safenet")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("safenet",JSON.stringify(S))}catch(e){}};
+let cur=-1;
+function prog(){const p=Math.round(S.done.length/6*100);$("#pct").textContent=p+"%";$("#pbar").style.width=p+"%";
+$("#path").innerHTML=M.map((m,i)=>`<button style="--c:${COL[i]}" data-i="${i}"><span class="n">${S.done.includes(i)?'✓':i+1}</span>${m[0]}</button>`).join("");
+$("#mtabs").innerHTML=M.map((m,i)=>`<button style="--c:${COL[i]}" data-i="${i}" class="${cur===i?'on':''}"><span class="n">${S.done.includes(i)?'✓':i+1}</span>${m[0]}</button>`).join("")}
+function show(i){cur=i;const m=$("#mat");m.style.setProperty("--c",COL[i]);m.innerHTML=`<h2 style="font-size:1.5rem">${M[i][0]}</h2>${M[i][1]}<p><button class="btn" id="fin">${S.done.includes(i)?'✓ Sudah selesai':'Tandai selesai'}</button></p>`;$("#fin").onclick=()=>{if(!S.done.includes(i)){S.done.push(i);add(10,"bab"+i)}save();show(i)};prog()}
+document.addEventListener("click",e=>{const b=e.target.closest("#path button,#mtabs button");if(b){show(+b.dataset.i);if(b.closest("#path"))$("#materi").scrollIntoView()}});
+function quiz(box,list,done,pre="e"){let a=0,n=0;const T=list.length;box.innerHTML=`<div class="live" role="status"></div>`+list.map((q,i)=>`<div class="q" data-i="${i}"><small>${q[4]} · Soal ${i+1}</small><p>${q[0]}</p>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div class="exp"></div></div>`).join("");
+const lp=box.querySelector(".live"),up=()=>{const sc=Math.round(a/T*100);lp.innerHTML=n==T?`🎯 <b>Nilai akhir: ${sc}</b> · Benar ${a} dari ${T} soal · ${sc>=75?"Lulus, kerja bagus!":"Belum lulus, pelajari materinya lagi lalu coba lagi."}`:`📊 Nilai sementara: <b>${sc}</b> (maks. 100) · Dijawab ${n}/${T} · Benar ${a}`};up();
+box.onclick=e=>{const o=e.target.closest(".opt");if(!o||o.disabled)return;const q=o.closest(".q"),d=list[+q.dataset.i],j=+o.dataset.j,os=q.querySelectorAll(".opt");os.forEach(x=>x.disabled=true);os[d[2]].classList.add("ok");if(j==d[2]){a++;add(pre=="e"?5:10,pre+q.dataset.i)}else o.classList.add("no");q.querySelector(".exp").textContent=(j==d[2]?"Benar. ":"Kurang tepat. ")+d[3];n++;up();if(n==T&&done)done(a)}}
+quiz($("#lq"),Q,null,"l");
+$("#evs").onclick=()=>{$("#ev").innerHTML=`<h3>Evaluasi akhir</h3><div id="eq"></div><div id="er"></div>`;quiz($("#eq"),EV,a=>{const sc=Math.round(a/EV.length*100);if(S.best===null||sc>S.best)S.best=sc;save();$("#er").innerHTML=`<p>Nilaimu</p><div class="score">${sc}</div><p>${a} dari ${EV.length} soal benar. Skor terbaik: ${S.best}. ${sc>=75?'Lulus, kerja bagus!':'Ulangi materi lalu coba lagi.'}</p><button class="btn" onclick="location.reload()">Ulangi evaluasi</button>`})};
+// simulasi phishing
+const G=[["[BANK] Akun Anda diblokir! Klik bit.ly/verif-bank dan masukkan PIN sekarang.",1,"Tautan dipendekkan, mendesak, dan meminta PIN."],["Kode OTP kamu 482913. Jangan berikan kode ini kepada siapa pun.",0,"Notifikasi biasa yang tidak meminta tindakan dan justru mengingatkan agar OTP dirahasiakan."],["Selamat! Kamu memenangkan HP gratis. Isi data dan bayar ongkir Rp50.000.",1,"Hadiah yang tidak masuk akal lalu meminta uang dan data."],["Pengumuman: Ujian Informatika Senin pukul 08.00 di Lab 2. — Wali kelas",0,"Informasi sekolah tanpa tautan atau permintaan data."],["Halo, saya admin sekolah. Kirim kata sandi akunmu untuk verifikasi.",1,"Petugas yang sah tidak pernah meminta sandi."],["Tagihan listrik bulan ini Rp180.000. Bayar lewat aplikasi resmi sebelum tanggal 20.",0,"Mengarahkan ke aplikasi resmi, tanpa tautan mencurigakan."]];
+let gi=0,gs=0;
+function g(){const b=$("#sg");if(gi>=G.length){b.innerHTML=`<div class="msg"><b>Selesai! Skor ${gs} dari ${G.length}.</b><p>${gs==G.length?'Mantap, matamu tajam!':'Ulangi lagi untuk melatih ketelitian.'}</p><div class="ch"><button id="gr">Main lagi</button></div></div>`;$("#gr").onclick=()=>{gi=0;gs=0;g()};return}
+b.innerHTML=`<div class="msg"><small>Pesan ${gi+1} dari ${G.length}</small><p>“${G[gi][0]}”</p><div class="ch"><button data-a="1">⚠ Phishing</button><button data-a="0">✓ Aman</button></div><div class="fb" hidden role="status"></div></div>`}
+$("#sg").onclick=e=>{const x=e.target.closest("[data-a]");if(!x)return;const ok=+x.dataset.a==G[gi][1];if(ok){gs++;add(5,"g"+gi)}const f=document.querySelector(".fb");f.hidden=false;f.textContent=(ok?"Benar! ":"Kurang tepat. ")+G[gi][2];document.querySelectorAll(".ch button").forEach(y=>y.disabled=true);const n=document.createElement("button");n.textContent="Lanjut →";n.style.cssText="margin-top:10px;background:#fff;color:#0c4a6e;border:0;border-radius:10px;padding:9px 16px;font-weight:700";n.onclick=()=>{gi++;g()};f.after(n)};
+g();
+
+// gamifikasi
+const BD=[["🌱","Pemula",0],["🛡","Waspada",40],["🔍","Detektif",100],["🏆","Pakar Siber",200]];
+function ren(){$("#xp").textContent=S.xp;const k=BD.filter(b=>S.xp>=b[2]).pop();$("#lv").innerHTML=`Level: <b>${k[1]}</b> · ${S.xp} XP`;$("#bd").innerHTML=BD.map(b=>`<span class="pill" style="${S.xp>=b[2]?"background:var(--pk);color:#fff":"opacity:.55"}">${b[0]} ${b[1]} (${b[2]} XP)</span>`).join("")}
+function add(n,key){if(S.keys.includes(key))return;S.keys.push(key);S.xp+=n;save();ren();const t=document.createElement("div");t.className="toast";t.textContent="+"+n+" XP";document.body.append(t);setTimeout(()=>t.remove(),1400)}
+ren();
+$("#stabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#stabs button").forEach(x=>x.classList.toggle("on",x==b));document.querySelectorAll(".sp").forEach(p=>p.hidden=p.id!=b.dataset.p)};
+// simulasi 2: sandi
+const CM=["123456","password","qwerty","admin","sandi","rahasia","indonesia","abc123","iloveyou"];
+function pw(){const v=$("#pwi").value,cm=CM.some(w=>v.toLowerCase().includes(w));
+const c=[[v.length>=12,"Minimal 12 karakter"],[/[a-z]/.test(v),"Ada huruf kecil"],[/[A-Z]/.test(v),"Ada huruf besar"],[/\d/.test(v),"Ada angka"],[/[^A-Za-z0-9]/.test(v),"Ada simbol"],[!!v&&!cm,"Bukan kata sandi umum"]];
+const n=c.filter(x=>x[0]).length,pool=(/[a-z]/.test(v)?26:0)+(/[A-Z]/.test(v)?26:0)+(/\d/.test(v)?10:0)+(/[^A-Za-z0-9]/.test(v)?32:0),g=cm?0:Math.pow(pool||1,v.length)/1e10;
+const t=!v?"-":g<1?"seketika":g<60?Math.round(g)+" detik":g<3600?Math.round(g/60)+" menit":g<86400?Math.round(g/3600)+" jam":g<3.15e7?Math.round(g/86400)+" hari":g<3.15e9?Math.round(g/3.15e7)+" tahun":"ratusan tahun lebih";
+const lv=!v?"Belum ada sandi":n<=2?"Lemah":n<=4?"Sedang":n==5?"Kuat":"Sangat kuat";
+$("#pwb").style.width=(n/6*100)+"%";$("#pwb").style.background=n<=2?"#fb7185":n<=4?"#fbbf24":"#4ade80";
+$("#pwt").innerHTML=`Kekuatan: <b>${lv}</b> · Perkiraan waktu ditebak: <b>${t}</b>`;
+$("#pwc").innerHTML=c.map(x=>`<li>${x[0]?"✅":"⬜"} ${x[1]}</li>`).join("");
+if(n==6)add(15,"pw")}
+$("#pwi").oninput=pw;$("#pws").onchange=e=>$("#pwi").type=e.target.checked?"text":"password";pw();
+// simulasi 3: detektif hoaks
+const HC={s:"Sumber hanya 'kata teman saya'. Tidak ada nama instansi, media, atau tautan resmi.",t:"Tidak ada tanggal, nama sekolah, maupun pihak berwenang yang disebut.",b:"Tidak ada media tepercaya atau situs sekolah yang memuat kabar yang sama.",l:"Banyak huruf kapital dan tanda seru, serta memaksa segera disebarkan."};
+const hs=new Set();
+$("#hc").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.disabled)return;b.disabled=true;hs.add(b.dataset.k);$("#hcl").insertAdjacentHTML("beforeend",`<div class="clue"><b>${b.textContent}:</b> ${HC[b.dataset.k]}</div>`);if(hs.size>=2)$("#hd").hidden=false};
+$("#hd").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;document.querySelectorAll("#hd .bt").forEach(x=>x.disabled=true);if(b.dataset.d=="0"){$("#hr").textContent="Tepat! Pesan seperti ini hoaks. Sumber tidak jelas dan memancing panik, jadi cek dulu sebelum dibagikan.";add(15,"hx")}else $("#hr").textContent="Kurang tepat. Membagikan tanpa verifikasi bisa menyebarkan hoaks. Muat ulang halaman untuk mencoba lagi."};
+// simulasi 4: kebiasaan
+const HB=["Memakai sandi berbeda untuk tiap akun","Mengaktifkan autentikasi dua langkah (2FA)","Memperbarui aplikasi dan sistem secara rutin","Memeriksa tautan sebelum mengkliknya","Memasang aplikasi hanya dari toko resmi","Membuat cadangan data penting"];
+const TP=["Pakai sandi unik tiap akun.","Aktifkan 2FA di akun penting.","Aktifkan pembaruan otomatis.","Cek alamat tautan sebelum klik.","Unduh aplikasi dari toko resmi saja.","Buat cadangan data secara berkala."];
+$("#hb").innerHTML=HB.map((h,i)=>`<label class="ck"><input type="checkbox" data-i="${i}"> ${h}</label>`).join("");
+$("#hb").onchange=()=>{const on=[...document.querySelectorAll("#hb input")].map(x=>x.checked),n=on.filter(Boolean).length;$("#hbb").style.width=(n/6*100)+"%";$("#hbb").style.background=n<3?"#fb7185":n<6?"#fbbf24":"#4ade80";const tip=TP.filter((_,i)=>!on[i]);$("#hbt").innerHTML=`Skor keamananmu: <b>${n}/6</b> · ${n==6?"Luar biasa, kebiasaanmu sudah aman!":"Saran: "+tip.slice(0,2).join(" ")}`;if(n==6)add(10,"hb")};
+$("#hbt").textContent="Skor keamananmu: 0/6";
+$("#rf").value=S.ref||"";
+$("#rfs").onclick=()=>{const v=$("#rf").value;S.ref=v;save();const t="Refleksi SafeNet\nNama: "+(S.name||"-")+"\n\n"+v;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("#rfm").textContent="Tersimpan dan tersalin ✓").catch(()=>$("#rfm").textContent="Tersimpan ✓");if(v.trim().length>10)add(5,"ref")};
+$("#pn").value=S.name||"";$("#pn").oninput=()=>{S.name=$("#pn").value;save()};
+$("#theme").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()=="#07161f";r.dataset.theme=d?"light":"dark"};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("#beranda,section[id]").forEach(s=>io.observe(s));
+prog();
+</script>
+</body>
+</html>
